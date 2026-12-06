@@ -9,15 +9,20 @@ feed, no trading: the entry is the claim and its reasoning only.
 
 import os
 
-ENTRY_TEXT = (
-    "Bitcoin is $87,250 at 00:00 UTC on 8 December 2026 because "
+PRICE = "$87,250"
+MOMENT = "00:00 UTC on 8 December 2026"
+REASONING = (
     "persistent spot ETF selling hits thin weekend liquidity, breaks "
     "the $88,000 support that held all week, and triggers stop-loss "
     "selling just below it."
 )
 
+ENTRY_TEXT = f"Bitcoin is {PRICE} at {MOMENT} because {REASONING}"
+
 
 def main() -> None:
+    if not 1 <= len(ENTRY_TEXT) <= 280:
+        raise ValueError("entry text must be 1-280 characters")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY_TEXT)
